@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>幫幫配｜即時媒合代排平台商業企劃簡報</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom base palette */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fff0e6;
+      --on-secondary-container: #9a3900;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Semantic & shell tokens */
+      --positive: #248a3d;
+      --positive-container: #eaf6ed;
+      --warning: #b25000;
+      --warning-container: #fff4e5;
+      --focus: #006bd6;
+      --studio-backdrop: #e4e4ea;
+      --phone-bezel: #1d1d1f;
+      --phone-inner-border: #3a3a3c;
+      --phone-screen: #fbfbfd;
+      --phone-radar-bg: #eef4fc;
+      --phone-photo-sky: #dce9f8;
+      --phone-photo-awning: #bf4800;
+      --phone-photo-wall: #f0eee9;
+      --scrim-backdrop: rgba(29, 29, 31, 0.35);
+
+      /* Typography */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-num: 'Inter Tight', 'Noto Sans TC', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 0.85vw, 1.85rem);
+      --subhead-size: clamp(1rem, 0.92rem + 0.35vw, 1.1875rem);
+      --body-size: clamp(0.875rem, 0.84rem + 0.16vw, 0.96875rem);
+      --label-size: 0.75rem;
+
+      /* Shape & effects */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --stage-shadow: 0 24px 64px rgb(0 0 0 / 0.12);
+      --phone-shadow: 0 18px 42px rgb(0 0 0 / 0.18);
+      --focus-ring: 0 0 0 3px rgba(0, 107, 214, 0.28);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background: var(--studio-backdrop);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Studio Presentation Viewport */
+    .studio-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    /* Standard 16:9 Presentation Stage */
+    .deck-stage {
+      width: min(96vw, calc(91vh * 16 / 9));
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--stage-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      container-type: inline-size;
+    }
+
+    /* Top Presentation Bar */
+    .deck-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+      gap: var(--space-md);
+      z-index: 20;
+    }
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .brand-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-pill-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-pill-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-pill-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-pill-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-pill:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Main Slide Canvas */
+    .slide-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--background);
+    }
+    .slide {
+      display: none;
+      height: 100%;
+      padding: var(--space-md) var(--space-xl);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      animation: slideFadeIn var(--dur-short) var(--ease-out);
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      flex-shrink: 0;
+    }
+    .slide-header.centered {
+      text-align: center;
+      max-width: 72ch;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .slide-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: var(--headline-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .slide-title.hero-display {
+      font-size: var(--display-size);
+      line-height: 1.12;
+    }
+    .slide-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+    .slide-header.centered .slide-lede {
+      margin-inline: auto;
+    }
+
+    /* Showroom Borderless Tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 0;
+      min-width: 0;
+    }
+    .tile.interactive {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tile.interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .tile.selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .tile-dark {
+      background: var(--tertiary);
+      color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .kpi-value {
+      font-family: var(--font-num);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .chip-orange {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .chip-green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Grid layouts inside slides */
+    .slide-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cols-2-asym {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    }
+    .cols-2-sim {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+    .cols-2-wide {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    /* Slide 1 specific */
+    .hero-slogan {
+      display: inline-block;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: flex-start;
+    }
+    .pillar-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pillar-mark.accent {
+      background: var(--secondary);
+    }
+    .team-strip {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .team-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .team-pill {
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro);
+    }
+    .team-pill.active, .team-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .team-detail-text {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Slide 2 specific */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-mini {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-mini .kpi-value {
+      font-size: 1.55rem;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      flex: 1 1 auto;
+    }
+
+    /* Slide 3 Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+    .comp-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline);
+    }
+    .comp-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .comp-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .comp-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+      border-radius: var(--space-xs);
+    }
+
+    /* Slide 4 STP */
+    .stp-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .score-bars {
+      display: flex;
+      gap: var(--space-md);
+      margin: var(--space-xs) 0;
+    }
+    .score-item {
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .module-item {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Slide 5 App UI Simulator */
+    .sop-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 0;
+    }
+    .scenario-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+      align-self: flex-start;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro);
+    }
+    .seg-btn.active {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .sop-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sop-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color var(--dur-micro), transform var(--dur-micro);
+    }
+    .sop-step:hover {
+      background: var(--surface-container);
+    }
+    .sop-step.active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .sop-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .sop-step.active .sop-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .sop-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .sop-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Realistic Phone Frame */
+    .phone-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .phone-frame {
+      width: 296px;
+      height: 500px;
+      max-height: 100%;
+      background: var(--phone-bezel);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow: var(--phone-shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 2px solid var(--phone-inner-border);
+    }
+    .phone-screen {
+      flex: 1 1 auto;
+      background: var(--phone-screen);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .dynamic-island {
+      width: 72px;
+      height: 18px;
+      background: var(--phone-bezel);
+      border-radius: var(--rounded);
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+    }
+    .phone-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px 8px;
+      border-bottom: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .phone-logo {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .phone-vip-pill {
+      border: 0;
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .phone-vip-pill.is-vip {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .phone-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-card {
+      background: var(--surface-container-low);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .phone-cta {
+      width: 100%;
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro);
+    }
+    .phone-cta:hover {
+      background: var(--primary-hover);
+    }
+    .phone-cta-orange {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .phone-cta-orange:hover {
+      background: var(--on-secondary-container);
+    }
+    .phone-cta-ghost {
+      width: 100%;
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .phone-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .phone-choice {
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .phone-choice.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .phone-tabbar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 5px 4px 7px;
+      flex-shrink: 0;
+    }
+    .phone-tab {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.62rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .phone-tab.active {
+      color: var(--primary);
+    }
+    .phone-tab svg {
+      width: 14px;
+      height: 14px;
+    }
+    .phone-input-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: 3px;
+    }
+    .phone-select {
+      width: 100%;
+      padding: 6px 24px 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      font-size: 0.74rem;
+      color: var(--on-surface);
+    }
+    .stage-track {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .stage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .stage-item.done {
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .stage-item.current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .star-btn {
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .star-btn.lit {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Slide 6 Marketing */
+    .p7-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .p7-btn {
+      border: 0;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro);
+    }
+    .p7-btn.active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .aidas-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .aidas-tab {
+      border: 0;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      cursor: pointer;
+    }
+    .aidas-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Slide 7 Sliders */
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Slide 8 Roadmap */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .roadmap-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .year-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-num);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .year-badge.profit {
+      background: var(--positive);
+    }
+
+    /* Bottom Navigation Bar */
+    .deck-bottombar {
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      position: relative;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-container);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 12.5%;
+    }
+    .bottombar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-lg);
+      gap: var(--space-md);
+    }
+    .slide-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      cursor: pointer;
+      padding: 0;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-micro);
+    }
+    .slide-dot.active {
+      width: 26px;
+      background: var(--primary);
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slide-counter {
+      font-family: var(--font-num);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* Table of Contents Overlay Drawer */
+    .toc-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-backdrop);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .toc-overlay.open {
+      display: flex;
+    }
+    .toc-panel {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      width: min(680px, 100%);
+      max-height: 90%;
+      overflow-y: auto;
+      box-shadow: var(--stage-shadow);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro);
+    }
+    .toc-item:hover {
+      background: var(--surface-container);
+    }
+    .toc-item.active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .toc-idx {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--primary);
+      padding-top: 2px;
+    }
+
+    /* Responsive adjustments */
+    @container (max-width: 900px) {
+      .slide { padding: var(--space-md); }
+      .cols-3, .stp-cards, .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols-2-asym, .cols-2-sim, .cols-2-wide { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .studio-shell { padding: 0; align-items: stretch; }
+      .deck-stage {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: auto;
+        min-height: 100dvh;
+        border-radius: 0;
+      }
+      .slide-viewport { overflow-y: visible; }
+      .slide { height: auto; padding: var(--space-md); }
+      .cols-3, .cols-2, .cols-2-asym, .cols-2-sim, .cols-2-wide, .stp-cards, .module-grid, .toc-grid, .aidas-rail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .brand-meta, .slide-caption { display: none; }
+      .btn-pill { min-height: 44px; }
+    }
+    @media (max-width: 640px) {
+      .bottombar-inner { padding: var(--space-xs) var(--space-sm); }
+      .deck-topbar { padding: var(--space-xs) var(--space-sm); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <main class="deck-stage" aria-label="幫幫配商業企劃簡報視窗">
+      <!-- Top Bar -->
+      <div class="deck-topbar">
+        <div class="deck-brand">
+          <span class="brand-badge">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            幫幫配 BangBangPay
+          </span>
+          <span class="brand-meta">TBSA 第 15 屆全國大專創新企劃競賽 · 參賽編號 TB175 · 五告厲害團隊</span>
+        </div>
+        <div class="deck-actions">
+          <button type="button" class="btn-pill btn-pill-secondary" onclick="toggleToc(true)" aria-label="開啟簡報目錄">
+            <i data-lucide="layout-grid" aria-hidden="true"></i>
+            <span>簡報目錄</span>
+          </button>
+          <button type="button" class="btn-pill btn-pill-secondary" id="btn-fullscreen" onclick="toggleFullscreen()" aria-label="切換全螢幕">
+            <i data-lucide="maximize-2" aria-hidden="true"></i>
+            <span>全螢幕</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slides Container -->
+      <div class="slide-viewport" id="slide-viewport">
+        <!-- SLIDE 1: 企劃總覽與團隊簡介 -->
+        <section class="slide active" id="slide-1" aria-label="Slide 1 企劃總覽與團隊簡介">
+          <div class="slide-header centered">
+            <div class="eyebrow">第 15 屆 TBSA 全國大專創新企劃競賽 · 生活好朋友類（TB175）</div>
+            <h1 class="slide-title hero-display">幫幫配：即時媒合代排平台</h1>
+            <div class="hero-slogan">「排隊交給專業，時間留給自己」</div>
+            <p class="slide-lede">
+              結合 LBS 即時定位、五階段現場拍照回報與第三方金流託管，解決熱門名店與限定商品未串接外送的排隊痛點，打造合法、透明且免抽成的共享勞務媒合體驗。
+            </p>
+          </div>
+
+          <div class="slide-body cols-3">
+            <div class="tile pillar-card">
+              <div class="pillar-mark">幫</div>
+              <h2 style="margin:0; font-size:1.05rem;">幫需求者｜釋放稀缺時間</h2>
+              <p style="margin:0; color:var(--on-surface-variant); font-size:var(--label-size);">
+                針對午休緊迫的上班族與學生、潮流搶購族，解決無外送合作名店與限量快閃店必須親自久候的生活負擔。
+              </p>
+            </div>
+            <div class="tile pillar-card">
+              <div class="pillar-mark">幫</div>
+              <h2 style="margin:0; font-size:1.05rem;">幫幫助者｜空閒時間變現</h2>
+              <p style="margin:0; color:var(--on-surface-variant); font-size:var(--label-size);">
+                延伸臺灣社群互助文化，透過 LBS 主動推播周邊 1.2km 閒置人力，讓課間或午間 30 分鐘順路接單賺取報酬。
+              </p>
+            </div>
+            <div class="tile pillar-card">
+              <div class="pillar-mark accent">配</div>
+              <h2 style="margin:0; font-size:1.05rem;">配（Pay）｜安全價值交換</h2>
+              <p style="margin:0; color:var(--on-surface-variant); font-size:var(--label-size);">
+                「配」諧音 Pay，代表雙方彈性議價、平台免抽成，並透過第三方金流預付託管、驗收完成撥款，杜絕詐騙棄單。
+              </p>
+            </div>
+          </div>
+
+          <div class="team-strip">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <strong style="font-size:0.84rem;">參賽團隊「五告厲害」核心分工（共 6 位專業成員，點擊查看職責）</strong>
+              <span class="chip">TB175 · 生活好朋友組</span>
+            </div>
+            <div class="team-pills" id="team-pills">
+              <button type="button" class="team-pill active" onclick="selectTeamRole(0, this)">專案管理與營運企劃（1位）</button>
+              <button type="button" class="team-pill" onclick="selectTeamRole(1, this)">市場研究與行銷（1位）</button>
+              <button type="button" class="team-pill" onclick="selectTeamRole(2, this)">UI/UX 與系統開發（2位）</button>
+              <button type="button" class="team-pill" onclick="selectTeamRole(3, this)">客戶服務與任務管理（1位）</button>
+              <button type="button" class="team-pill" onclick="selectTeamRole(4, this)">財務與法務顧問（1位）</button>
+            </div>
+            <p class="team-detail-text" id="team-detail-text">
+              職責聚焦：負責商業模式規劃、核心商圈試營運管理與三年專案進度控管。
+            </p>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: 市場痛點與深度問卷調查（N=30） -->
+        <section class="slide" id="slide-2" aria-label="Slide 2 市場痛點與深度問卷調查">
+          <div class="slide-header">
+            <div class="eyebrow">外部環境情報與初級顧客調查（有效樣本 N = 30）</div>
+            <h2 class="slide-title">臺灣年工時居高不下，83.3% 受眾因排隊過長被迫妥協</h2>
+            <p class="slide-lede">針對 18–40 歲都會上班族與學生進行立意與便利抽樣調查，驗證即時現場代排與透明媒合之剛性需求。</p>
+          </div>
+
+          <div class="slide-body cols-2-asym">
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm); min-height:0;">
+              <div class="tile" style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md);">
+                <div>
+                  <div class="kpi-label">勞動部國際勞動統計（39 國比較）</div>
+                  <div class="kpi-value" style="font-size:2rem;">第 5 名</div>
+                  <div style="font-size:var(--label-size); color:var(--on-surface-variant);">臺灣受僱者平均年工時高，午休時間遭壓縮</div>
+                </div>
+                <span class="chip chip-orange">高工時剛需</span>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-mini tile">
+                  <div class="kpi-value" style="color:var(--secondary);">83.3%</div>
+                  <div class="kpi-label">受午休排隊過長困擾</div>
+                  <div style="font-size:0.7rem; color:var(--on-surface-variant);">53.3% 排超過 15 分直接放棄＋30% 願付費代排</div>
+                </div>
+                <div class="stat-mini tile">
+                  <div class="kpi-value" style="color:var(--primary);">80.0%</div>
+                  <div class="kpi-label">重視 5–10 分鐘媒合</div>
+                  <div style="font-size:0.7rem; color:var(--on-surface-variant);">快速配對效率為是否使用平台關鍵</div>
+                </div>
+                <div class="stat-mini tile">
+                  <div class="kpi-value">76.7%</div>
+                  <div class="kpi-label">有熱門名店代排需求</div>
+                  <div style="font-size:0.7rem; color:var(--on-surface-variant);">針對未串接外送與電商之實體限定商品</div>
+                </div>
+                <div class="stat-mini tile">
+                  <div class="kpi-value" style="color:var(--positive);">73.3%</div>
+                  <div class="kpi-label">贊同彈性議價免抽成</div>
+                  <div style="font-size:0.7rem; color:var(--on-surface-variant);">偏好需求與幫助者雙方透明自由議價</div>
+                </div>
+              </div>
+
+              <div class="tile" style="padding:var(--space-sm) var(--space-md);">
+                <div style="font-weight:700; font-size:0.82rem; margin-bottom:2px;">法規與資安合規界定（法務護城河）</div>
+                <div style="font-size:var(--label-size); color:var(--on-surface-variant);">
+                  依《文創法》第 10 條之 1 嚴格區隔黃牛轉售（處 10–50 倍罰鍰），本平台定位為正當民事委任「純勞務時間報酬」，並依《個資法》落實定位與聯絡資安防護。
+                </div>
+              </div>
+            </div>
+
+            <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-sm); min-height:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+                <div>
+                  <div style="font-weight:700; font-size:0.95rem;">深度問卷調查核心指標（N = 30）</div>
+                  <div style="font-size:var(--label-size); color:var(--on-surface-variant);">資料來源：五告厲害團隊自製問卷（18–40 歲上班族與學生）</div>
+                </div>
+                <div class="scenario-switch">
+                  <button type="button" class="seg-btn active" id="s2-tab-all" onclick="switchSurveyView('all')">四大核心結論</button>
+                  <button type="button" class="seg-btn" id="s2-tab-lunch" onclick="switchSurveyView('lunch')">排隊逾 15 分反應</button>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="surveyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: 競品分析與市場定位矩陣 -->
+        <section class="slide" id="slide-3" aria-label="Slide 3 競品分析與市場定位矩陣">
+          <div class="slide-header">
+            <div class="eyebrow">競爭情報與市場定位（Positioning）</div>
+            <h2 class="slide-title">專攻外送未覆蓋的「現場代排」，以即時派單與金流託管領先市場</h2>
+            <p class="slide-lede">對比主流外送與傳統社群私下代購，幫幫配以 LBS 即時定位與雙向保障切入市場空白象限。</p>
+          </div>
+
+          <div class="slide-body cols-2-wide">
+            <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-xs); min-height:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:700; font-size:0.95rem;">台灣市場競爭定位矩陣（圓圈大小＝市場規模）</div>
+                  <div style="font-size:var(--label-size); color:var(--on-surface-variant);">X 軸：即時派單媒合能力 ｜ Y 軸：平台會費與制度完整度</div>
+                </div>
+                <span class="chip">黃金右上象限</span>
+              </div>
+              <div class="chart-box" style="min-height:240px;">
+                <canvas id="positioningChart"></canvas>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm); min-height:0; justify-content:space-between;">
+              <div class="tile" style="padding:var(--space-sm) var(--space-md);">
+                <table class="comp-table">
+                  <thead>
+                    <tr>
+                      <th>比較維度</th>
+                      <th>主流外送<br>(Uber Eats)</th>
+                      <th>傳統社群代購<br>(FB / LINE)</th>
+                      <th>幫幫配<br>(即時媒合平台)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>服務場域</strong></td>
+                      <td>僅限合作餐飲與生鮮店家</td>
+                      <td>約定地區與超商，彈性但零散</td>
+                      <td class="comp-highlight">熱門排隊名店、快閃店、門市限定</td>
+                    </tr>
+                    <tr>
+                      <td><strong>媒合機制</strong></td>
+                      <td>標準化派單，無現場代排</td>
+                      <td>純人工文字溝通與議價，耗時</td>
+                      <td class="comp-highlight">LBS 5–10 分鐘即時定位派單</td>
+                    </tr>
+                    <tr>
+                      <td><strong>進度透明</strong></td>
+                      <td>標準出餐與地圖配送狀態</td>
+                      <td>高度不透明，易生棄單糾紛</td>
+                      <td class="comp-highlight">5 階段回報＋現場拍照打卡</td>
+                    </tr>
+                    <tr>
+                      <td><strong>金流安全</strong></td>
+                      <td>線上預刷、平台標準退款</td>
+                      <td>私下匯款，具詐騙高風險</td>
+                      <td class="comp-highlight">第三方金流託管，驗收才撥款</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tile-dark">
+                <div style="font-size:var(--label-size); font-weight:700; opacity:0.8; margin-bottom:4px;">品牌定位聲明</div>
+                <div style="font-size:0.84rem; line-height:1.5;">
+                  針對重視效率的 18–40 歲上班族與學生，幫幫配以「LBS 即時媒合＋拍照回報進度＋第三方金流託管」突破外送僅服務合作店家的限制，杜絕社群代購信任風險，實現<strong>「排隊交給專業，時間留給自己」</strong>。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: STP 市場策略與目標客群 -->
+        <section class="slide" id="slide-4" aria-label="Slide 4 STP 市場策略與目標客群">
+          <div class="slide-header">
+            <div class="eyebrow">STP 市場區隔、目標選擇與功能效益對應</div>
+            <h2 class="slide-title">優先鎖定高頻午休剛需與限量搶購族群，點擊客群查看專屬效益</h2>
+            <p class="slide-lede">依市場吸引力與平台競爭力評分篩選三大客群，將六大核心功能精準對齊使用者期待。</p>
+          </div>
+
+          <div class="slide-body" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="stp-cards" id="stp-cards">
+              <button type="button" class="tile interactive selected" style="text-align:left;" onclick="selectSegment('A', this)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="chip">主要目標客群 A</span>
+                  <strong style="font-size:var(--label-size); color:var(--primary);">優先切入</strong>
+                </div>
+                <h3 style="margin:var(--space-xs) 0 0; font-size:1rem;">18–40 歲都會上班族與學生</h3>
+                <div class="score-bars">
+                  <span class="score-item">市場吸引力：<strong style="color:var(--primary);">高 (9)</strong></span>
+                  <span class="score-item">平台競爭力：<strong style="color:var(--primary);">高 (8)</strong></span>
+                </div>
+                <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+                  每日午餐屬高頻剛性需求，校園與辦公商圈密集，願「花錢買時間」提供穩定日交易量。
+                </p>
+              </button>
+
+              <button type="button" class="tile interactive" style="text-align:left;" onclick="selectSegment('B', this)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="chip chip-orange">次要目標客群 B</span>
+                  <strong style="font-size:var(--label-size); color:var(--secondary);">高話題擴散</strong>
+                </div>
+                <h3 style="margin:var(--space-xs) 0 0; font-size:1rem;">18–34 歲潮流限量品愛好者</h3>
+                <div class="score-bars">
+                  <span class="score-item">市場吸引力：<strong style="color:var(--secondary);">中高 (7)</strong></span>
+                  <span class="score-item">平台競爭力：<strong style="color:var(--secondary);">中高 (7)</strong></span>
+                </div>
+                <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+                  快閃活動與限量聯名易引發搶購，願為稀缺性付費，具備高度社群傳播與自然口碑潛力。
+                </p>
+              </button>
+
+              <button type="button" class="tile interactive" style="text-align:left;" onclick="selectSegment('C', this)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="chip chip-green">延伸潛力客群 C</span>
+                  <strong style="font-size:var(--label-size); color:var(--positive);">跨區擴張</strong>
+                </div>
+                <h3 style="margin:var(--space-xs) 0 0; font-size:1rem;">25–44 歲家庭與特色商品客群</h3>
+                <div class="score-bars">
+                  <span class="score-item">市場吸引力：<strong style="color:var(--positive);">中 (6)</strong></span>
+                  <span class="score-item">平台競爭力：<strong style="color:var(--positive);">中 (6)</strong></span>
+                </div>
+                <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+                  突破地理限制代購在地特色與伴手禮名店，重視包裝完整、物流追蹤與合理代購費。
+                </p>
+              </button>
+            </div>
+
+            <div class="tile" style="flex:1 1 auto; display:flex; flex-direction:column; gap:var(--space-sm); justify-content:center;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+                <strong id="stp-detail-heading" style="font-size:0.95rem;">客群 A（都會上班族／學生）六大核心功能模組效益</strong>
+                <span class="kpi-label" id="stp-expectation-tag">核心期望：快速取餐、準時送達、下單便利、價格合理</span>
+              </div>
+              <div class="module-grid" id="stp-module-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: 核心產品與 App UI 互動操作模擬 -->
+        <section class="slide" id="slide-5" aria-label="Slide 5 核心產品與 App UI 互動操作模擬">
+          <div class="slide-header">
+            <div class="eyebrow">實機操作 SOP 展示（可點擊左側步驟或手機螢幕內所有按鈕）</div>
+            <h2 class="slide-title">幫幫配 App 互動模擬：兩步驟極簡發案與透明託管流程</h2>
+          </div>
+
+          <div class="slide-body cols-2-sim" style="align-items:stretch;">
+            <!-- Left: SOP Walkthrough Controls -->
+            <div class="sop-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+                <div class="scenario-switch" role="group" aria-label="選擇模擬情境">
+                  <button type="button" class="seg-btn active" id="scen-lunch" onclick="setAppScenario('lunch')">情境 A：上班族午餐</button>
+                  <button type="button" class="seg-btn" id="scen-limited" onclick="setAppScenario('limited')">情境 B：潮流限量品</button>
+                </div>
+                <button type="button" class="btn-pill btn-pill-secondary" onclick="setAppScreen('vip')">
+                  <i data-lucide="crown" aria-hidden="true"></i>
+                  <span>體驗 VIP 199/月</span>
+                </button>
+              </div>
+
+              <div class="sop-list">
+                <button type="button" class="sop-step active" id="sop-home" onclick="setAppScreen('home')">
+                  <span class="sop-num">1</span>
+                  <span>
+                    <span class="sop-title">首頁儀表板與 LBS 幫手雷達</span>
+                    <span class="sop-desc">即時顯示周邊可接單幫手、剩餘 3 次免費無廣告體驗額度。</span>
+                  </span>
+                </button>
+                <button type="button" class="sop-step" id="sop-create" onclick="setAppScreen('create')">
+                  <span class="sop-num">2</span>
+                  <span>
+                    <span class="sop-title">兩步驟極簡發案：地點與彈性報酬</span>
+                    <span class="sop-desc">選擇排隊名店與設定勞務報酬，免去社群反覆議價溝通成本。</span>
+                  </span>
+                </button>
+                <button type="button" class="sop-step" id="sop-escrow" onclick="setAppScreen('escrow')">
+                  <span class="sop-num">3</span>
+                  <span>
+                    <span class="sop-title">第三方金流託管與即時媒合</span>
+                    <span class="sop-desc">買家預付款項由平台安全託管，LBS 推播 5 分鐘內完成配對。</span>
+                  </span>
+                </button>
+                <button type="button" class="sop-step" id="sop-progress" onclick="setAppScreen('progress')">
+                  <span class="sop-num">4</span>
+                  <span>
+                    <span class="sop-title">五階段進度追蹤與現場拍照回報</span>
+                    <span class="sop-desc">前往店家→開始排隊→拍照回報→配送→交付，消除等待焦慮。</span>
+                  </span>
+                </button>
+                <button type="button" class="sop-step" id="sop-rating" onclick="setAppScreen('rating')">
+                  <span class="sop-num">5</span>
+                  <span>
+                    <span class="sop-title">驗收完成撥款與雙向信用評價</span>
+                    <span class="sop-desc">確認無誤後撥款給幫手，高評分幫手可獲得系統優先派單權。</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="tile" style="padding:var(--space-xs) var(--space-md); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:var(--label-size); color:var(--on-surface-variant);" id="sim-status-note">
+                  目前畫面：首頁儀表板（可點擊手機內「發布代排需求」或「升級 VIP」）
+                </span>
+                <button type="button" class="btn-pill btn-pill-secondary" style="min-height:28px; padding:2px 10px;" onclick="resetAppSim()">重置模擬</button>
+              </div>
+            </div>
+
+            <!-- Right: Realistic Interactive Phone Simulator -->
+            <div class="phone-stage">
+              <div class="phone-frame" aria-label="幫幫配手機 App 操作模擬器">
+                <div class="phone-screen">
+                  <div class="phone-statusbar">
+                    <span>09:41</span>
+                    <div class="dynamic-island" aria-hidden="true"></div>
+                    <span>5G · 92%</span>
+                  </div>
+                  <div class="phone-app-header">
+                    <span class="phone-logo">
+                      <i data-lucide="map-pin" aria-hidden="true" style="width:15px;height:15px;color:var(--secondary);"></i>
+                      幫幫配
+                    </span>
+                    <button type="button" class="phone-vip-pill" id="phone-vip-badge" onclick="setAppScreen('vip')">
+                      免費體驗 3 次
+                    </button>
+                  </div>
+
+                  <div class="phone-body" id="phone-body">
+                    <!-- Dynamic App Screen injected via JS -->
+                  </div>
+
+                  <div class="phone-tabbar">
+                    <button type="button" class="phone-tab active" id="tab-home" onclick="setAppScreen('home')">
+                      <i data-lucide="home" aria-hidden="true"></i><span>首頁</span>
+                    </button>
+                    <button type="button" class="phone-tab" id="tab-create" onclick="setAppScreen('create')">
+                      <i data-lucide="plus-circle" aria-hidden="true"></i><span>發案</span>
+                    </button>
+                    <button type="button" class="phone-tab" id="tab-progress" onclick="setAppScreen('progress')">
+                      <i data-lucide="camera" aria-hidden="true"></i><span>進度</span>
+                    </button>
+                    <button type="button" class="phone-tab" id="tab-vip" onclick="setAppScreen('vip')">
+                      <i data-lucide="crown" aria-hidden="true"></i><span>VIP</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: 7Ps 行銷戰術與 AIDAS 推廣活動 -->
+        <section class="slide" id="slide-6" aria-label="Slide 6 7Ps 行銷戰術與 AIDAS 推廣活動">
+          <div class="slide-header">
+            <div class="eyebrow">行銷戰術設計（7Ps）與溝通活動規劃（AIDAS）</div>
+            <h2 class="slide-title">雙邊飛輪成長引擎：前 3 次免費體驗與校園接單王競賽</h2>
+            <p class="slide-lede">整合 7Ps 服務標準化與 AIDAS 漏斗活動，首年投入約 65.6 萬元預算達成 500 萬次社群曝光與 10,000 名註冊用戶。</p>
+          </div>
+
+          <div class="slide-body cols-2-asym">
+            <!-- Left: 7Ps Interactive Matrix -->
+            <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-sm); justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.95rem;">7Ps 服務行銷戰術矩陣</strong>
+                <span class="chip">點擊檢視策略細節</span>
+              </div>
+              <div class="p7-grid" id="p7-grid">
+                <button type="button" class="p7-btn active" onclick="select7P(0, this)"><strong style="font-size:0.8rem;">Product 產品</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">代排代購、拍照與託管</div></button>
+                <button type="button" class="p7-btn" onclick="select7P(1, this)"><strong style="font-size:0.8rem;">Price 價格</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">前 3 次免廣告、VIP 199</div></button>
+                <button type="button" class="p7-btn" onclick="select7P(2, this)"><strong style="font-size:0.8rem;">Place 通路</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">聚焦辦公商圈與校園</div></button>
+                <button type="button" class="p7-btn" onclick="select7P(3, this)"><strong style="font-size:0.8rem;">Promotion 促銷</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">KOL 短影音與快閃推廣</div></button>
+                <button type="button" class="p7-btn" onclick="select7P(4, this)"><strong style="font-size:0.8rem;">People 人員</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">客服爭議與評價分級</div></button>
+                <button type="button" class="p7-btn" onclick="select7P(5, this)"><strong style="font-size:0.8rem;">Physical 有型展示</strong><div style="font-size:0.7rem;color:var(--on-surface-variant);">現場照片與互評紀錄</div></button>
+                <button type="button" class="p7-btn" style="grid-column:1 / -1;" onclick="select7P(6, this)"><strong style="font-size:0.8rem;">Process 服務流程</strong><span style="font-size:0.7rem;color:var(--on-surface-variant); margin-left:6px;">刊登 → 媒合 → 接單 → 拍照回報 → 交付 → 雙方評價</span></button>
+              </div>
+              <div style="background:var(--background); border-radius:var(--rounded-md); padding:var(--space-sm) var(--space-md); font-size:var(--label-size);" id="p7-detail">
+                <strong>Product 產品策略：</strong>提供代排、代購及指定地點取送服務，結合即時定位、快速媒合、現場拍照進度回報、第三方金流託管與服務評價，全面節省排隊時間。
+              </div>
+            </div>
+
+            <!-- Right: AIDAS Funnel -->
+            <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-sm); justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.95rem;">AIDAS 五階段行銷漏斗（年預算合計約 65.6 萬元）</strong>
+                <span class="chip chip-orange" id="aidas-budget-badge">階段預算：30 萬元</span>
+              </div>
+
+              <div class="aidas-rail" id="aidas-rail">
+                <button type="button" class="aidas-tab active" onclick="selectAidas(0, this)">
+                  <div style="font-weight:800;">A 注意</div><div style="font-size:0.68rem;">30 萬</div>
+                </button>
+                <button type="button" class="aidas-tab" onclick="selectAidas(1, this)">
+                  <div style="font-weight:800;">I 興趣</div><div style="font-size:0.68rem;">20 萬</div>
+                </button>
+                <button type="button" class="aidas-tab" onclick="selectAidas(2, this)">
+                  <div style="font-weight:800;">D 慾望</div><div style="font-size:0.68rem;">3.6 萬</div>
+                </button>
+                <button type="button" class="aidas-tab" onclick="selectAidas(3, this)">
+                  <div style="font-weight:800;">A 行動</div><div style="font-size:0.68rem;">10 萬</div>
+                </button>
+                <button type="button" class="aidas-tab" onclick="selectAidas(4, this)">
+                  <div style="font-weight:800;">S 滿意</div><div style="font-size:0.68rem;">2 萬</div>
+                </button>
+              </div>
+
+              <div id="aidas-detail" style="display:flex; flex-direction:column; gap:var(--space-sm); flex:1 1 auto; justify-content:center;">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: 商業模式與 VIP 訂閱機制 -->
+        <section class="slide" id="slide-7" aria-label="Slide 7 商業模式與 VIP 訂閱機制">
+          <div class="slide-header">
+            <div class="eyebrow">雙軌收益模型（免除平台交易抽成，最大化媒合意願）</div>
+            <h2 class="slide-title">免費廣告導流 × 每月 NT$199 VIP 訂閱，建構可預測的經常性營收</h2>
+            <p class="slide-lede">回應問卷 73.3% 彈性議價期望，勞務報酬全額歸幫手，平台改以「行動廣告」與「VIP 無廣告優先媒合訂閱」雙軌獲利。</p>
+          </div>
+
+          <div class="slide-body cols-2-asym">
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm); justify-content:space-between;">
+              <div class="tile">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+                  <strong style="font-size:1rem;">方案一｜免費用戶（廣告變現引擎）</strong>
+                  <span class="chip">9,000 名基準用戶</span>
+                </div>
+                <ul style="margin:0; padding-left:1.1rem; font-size:var(--label-size); color:var(--on-surface-variant); display:flex; flex-direction:column; gap:3px;">
+                  <li>免費發案與雙方彈性議價，新用戶享<strong>前 3 次無廣告體驗</strong>。</li>
+                  <li>第 4 次起於操作流程展示橫幅廣告（每月開啟約 10 次 × 2 則）。</li>
+                  <li>推估年總曝光 <strong>2,160,000 次</strong>，保守 eCPM US$1.50（NT$47.3）計算，首年廣告收益 <strong>NT$102,168</strong>。</li>
+                </ul>
+              </div>
+
+              <div class="tile selected">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+                  <strong style="font-size:1rem;">方案二｜VIP 訂閱會員（NT$199 / 月）</strong>
+                  <span class="chip chip-orange">1,000 名基準訂閱戶</span>
+                </div>
+                <ul style="margin:0; padding-left:1.1rem; font-size:var(--label-size); color:var(--on-surface); display:flex; flex-direction:column; gap:3px;">
+                  <li>對標 Uber Eats 會員定價（199 元/月），鎖定高頻午餐與搶購族。</li>
+                  <li><strong>三大尊榮特權：</strong>① 全站零廣告極速下單 ② 尖峰時段 LBS 優先媒合推播權 ③ 專屬客服爭議優先處理。</li>
+                  <li>首年營收推估：1,000 人 × NT$199 × 12 月 = <strong>NT$2,388,000 / 年</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive Unit Economics Simulator -->
+            <div class="tile" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.95rem;">互動營收模型試算器（即時壓力測試）</strong>
+                <button type="button" class="btn-pill btn-pill-secondary" style="min-height:28px; padding:2px 10px;" onclick="resetRevenueCalc()">恢復企劃基準</button>
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <label for="slider-users">年度註冊總用戶數</label>
+                  <span id="val-users" style="font-family:var(--font-num); color:var(--primary);">10,000 人</span>
+                </div>
+                <input type="range" id="slider-users" class="range-slider" min="5000" max="30000" step="1000" value="10000" oninput="updateRevenueCalc()">
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <label for="slider-conv">VIP 付費訂閱轉換率（NT$199/月）</label>
+                  <span id="val-conv" style="font-family:var(--font-num); color:var(--secondary);">10%（1,000 人）</span>
+                </div>
+                <input type="range" id="slider-conv" class="range-slider" min="5" max="25" step="1" value="10" oninput="updateRevenueCalc()">
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <label for="slider-opens">免費用戶平均每月開啟 APP 次數</label>
+                  <span id="val-opens" style="font-family:var(--font-num);">10 次/月</span>
+                </div>
+                <input type="range" id="slider-opens" class="range-slider" min="4" max="20" step="1" value="10" oninput="updateRevenueCalc()">
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-xs); margin-top:var(--space-xs);">
+                <div class="stat-mini">
+                  <div class="kpi-label">VIP 年訂閱營收</div>
+                  <div class="kpi-value" style="font-size:1.15rem; color:var(--primary);" id="out-vip-rev">NT$ 238.8 萬</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="kpi-label">行動廣告年收益</div>
+                  <div class="kpi-value" style="font-size:1.15rem;" id="out-ad-rev">NT$ 10.2 萬</div>
+                </div>
+                <div class="stat-mini" style="background:var(--positive-container);">
+                  <div class="kpi-label" style="color:var(--positive);">預估年度總營收</div>
+                  <div class="kpi-value" style="font-size:1.15rem; color:var(--positive);" id="out-total-rev">NT$ 249.0 萬</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: 財務預測與三年營運藍圖 -->
+        <section class="slide" id="slide-8" aria-label="Slide 8 財務預測與三年營運藍圖">
+          <div class="slide-header">
+            <div class="eyebrow">三年財務預測與規模化里程碑</div>
+            <h2 class="slide-title">首年奠基萬名用戶，第二年隨訂閱放量順利達成損益兩平</h2>
+            <p class="slide-lede">第一年投入系統建置與商圈試營運，第二年跨區擴張突破 403.6 萬成本門檻並由虧轉盈。</p>
+          </div>
+
+          <div class="slide-body" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:var(--space-sm);">
+              <div class="tile" style="padding:var(--space-sm) var(--space-md);">
+                <div class="kpi-label">第一年營運總成本</div>
+                <div class="kpi-value" style="font-size:1.45rem;">283.6 萬</div>
+                <div style="font-size:0.7rem; color:var(--on-surface-variant);">開發、託管、行銷 65.6 萬與人事</div>
+              </div>
+              <div class="tile" style="padding:var(--space-sm) var(--space-md);">
+                <div class="kpi-label">第一年基礎總營收</div>
+                <div class="kpi-value" style="font-size:1.45rem; color:var(--primary);">249.0 萬</div>
+                <div style="font-size:0.7rem; color:var(--on-surface-variant);">1,000 VIP 訂閱＋9,000 用戶廣告</div>
+              </div>
+              <div class="tile" style="padding:var(--space-sm) var(--space-md);">
+                <div class="kpi-label">第二／三年年度成本</div>
+                <div class="kpi-value" style="font-size:1.45rem;">403.6 萬</div>
+                <div style="font-size:0.7rem; color:var(--on-surface-variant);">擴區行銷與系統維運規模投入</div>
+              </div>
+              <div class="tile" style="padding:var(--space-sm) var(--space-md); background:var(--positive-container);">
+                <div class="kpi-label" style="color:var(--positive);">損益兩平關鍵年</div>
+                <div class="kpi-value" style="font-size:1.45rem; color:var(--positive);">第 2 年轉盈</div>
+                <div style="font-size:0.7rem; color:var(--positive);">訂閱破 1,700+ 戶即超越成本線</div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:var(--space-md); flex:1 1 auto; min-height:0;">
+              <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-xs); min-height:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:0.9rem;">三年期「年度營收 vs 營運成本」推估走勢（單位：新台幣萬元）</strong>
+                  <span class="chip chip-green">第 2 年由虧轉盈</span>
+                </div>
+                <div class="chart-box" style="min-height:190px;">
+                  <canvas id="financeChart"></canvas>
+                </div>
+              </div>
+
+              <div class="roadmap-list" style="justify-content:space-between;">
+                <div class="roadmap-card">
+                  <span class="year-badge">Year 1</span>
+                  <div>
+                    <strong style="font-size:0.86rem;">系統建置與核心商圈試營運</strong>
+                    <div style="font-size:var(--label-size); color:var(--on-surface-variant);">
+                      聚焦都會辦公區與校園，達成 10,000 註冊用戶、50,000+ 筆訂單、媒合成功率 ≥ 80%、1,000 名 VIP 訂閱戶。
+                    </div>
+                  </div>
+                </div>
+                <div class="roadmap-card">
+                  <span class="year-badge profit">Year 2</span>
+                  <div>
+                    <strong style="font-size:0.86rem;">跨區擴張與由虧轉盈（損益兩平）</strong>
+                    <div style="font-size:var(--label-size); color:var(--on-surface-variant);">
+                      複製成熟模式至六都商圈與高人氣快閃點，VIP 訂閱規模倍增，總營收突破 403.6 萬成本線實現穩定獲利。
+                    </div>
+                  </div>
+                </div>
+                <div class="roadmap-card">
+                  <span class="year-badge">Year 3</span>
+                  <div>
+                    <strong style="font-size:0.86rem;">全臺規模化與生活服務生態延伸</strong>
+                    <div style="font-size:var(--label-size); color:var(--on-surface-variant);">
+                      平台技術邊際成本遞減，拓展跨縣市名店代購與企業午間團體代排方案，持續擴大高毛利訂閱現金流。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Control Bar -->
+      <div class="deck-bottombar">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="bottombar-inner">
+          <div class="slide-caption">
+            <span id="bottom-slide-title" style="font-weight:600; color:var(--on-surface);">企劃總覽與團隊簡介</span>
+            <span>· 使用鍵盤 ← / → 方向鍵快速切換</span>
+          </div>
+
+          <div class="slide-dots" id="slide-dots" role="tablist" aria-label="簡報頁碼導覽"></div>
+
+          <div class="nav-controls">
+            <button type="button" class="btn-pill btn-pill-secondary" id="btn-prev" onclick="prevSlide()">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+              <span>上一頁</span>
+            </button>
+            <span class="slide-counter" id="slide-counter">Slide 1 / 8</span>
+            <button type="button" class="btn-pill btn-pill-primary" id="btn-next" onclick="nextSlide()">
+              <span>下一頁</span>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table of Contents Modal / Drawer -->
+      <div class="toc-overlay" id="toc-overlay" role="dialog" aria-modal="true" aria-labelledby="toc-title" onclick="handleTocBackdropClick(event)">
+        <div class="toc-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0;">快速跳頁目錄</div>
+              <h2 id="toc-title" style="margin:0; font-size:1.25rem;">《幫幫配》商業企劃簡報大綱</h2>
+            </div>
+            <button type="button" class="btn-pill btn-pill-secondary" onclick="toggleToc(false)" aria-label="關閉目錄">
+              <i data-lucide="x" aria-hidden="true"></i>
+              <span>關閉</span>
+            </button>
+          </div>
+          <div class="toc-grid" id="toc-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SLIDE_META = [
+      { id: 1, title: `企劃總覽與團隊簡介`, tag: `品牌理念 · 五告厲害` },
+      { id: 2, title: `市場痛點與深度問卷調查（N=30）`, tag: `高工時痛點 · 法規合規` },
+      { id: 3, title: `競品分析與市場定位矩陣`, tag: `LBS 即時派單 · 金流託管` },
+      { id: 4, title: `STP 市場策略與目標客群`, tag: `上班族 · 限量族 · 家庭採購` },
+      { id: 5, title: `核心產品與 App UI 互動操作模擬`, tag: `實機操作 SOP · VIP 訂閱` },
+      { id: 6, title: `7Ps 行銷戰術與 AIDAS 推廣活動`, tag: `KOL 短影音 · 校園接單王` },
+      { id: 7, title: `商業模式與 VIP 訂閱機制`, tag: `免抽成 · NT$199/月訂閱` },
+      { id: 8, title: `財務預測與三年營運藍圖`, tag: `283.6萬成本 · 第2年轉盈` }
+    ];
+
+    const TEAM_ROLES = [
+      `職責聚焦：負責商業模式規劃、核心商圈試營運管理與三年專案進度控管。`,
+      `職責聚焦：主導 N=30 初級消費者調查、STP 品牌定位及雙邊用戶招募推廣。`,
+      `職責聚焦：兩位開發工程師負責平台 UI/UX 設計、LBS 即時定位媒合演算法與訂單系統建置。`,
+      `職責聚焦：建立委託爭議處理流程、任務品質審核與雙方互評管理機制。`,
+      `職責聚焦：規劃免抽成訂閱收費制度、第三方金流託管架構及《文創法》《個資法》法規遵循。`
+    ];
+
+    const STP_MODULES = {
+      A: {
+        heading: `客群 A（都會上班族／學生）六大核心功能模組效益`,
+        expectation: `核心期望：快速取餐、準時送達、下單便利、價格合理、餐點正確`,
+        items: [
+          { title: `即時定位與快速媒合`, desc: `依距離與空閒狀態媒合校園／商圈幫手，大幅縮短午休排隊等待。` },
+          { title: `訂單管理與進度回報`, desc: `即時掌握排隊、採購與送達進度，確保準時於午休結束前取餐。` },
+          { title: `服務評價與分級制度`, desc: `依準時率與完單紀錄媒合高信任幫手，維持穩定餐飲品質。` },
+          { title: `彈性接單與服務時段`, desc: `學生可利用兩堂課空檔順路接單，提升商圈尖峰人力供給密度。` },
+          { title: `安全交易與爭議處理`, desc: `第三方金流預付託管與餐點核對申訴機制，保障雙方交易安全。` },
+          { title: `即時通知與狀態更新`, desc: `系統主動推播接單與取餐通知，上班族開會中亦無需反覆訊息詢問。` }
+        ]
+      },
+      B: {
+        heading: `客群 B（潮流限量品愛好者）六大核心功能模組效益`,
+        expectation: `核心期望：順利購得限量品、掌握現場進度、驗證正品、交易安全`,
+        items: [
+          { title: `即時定位與快速媒合`, desc: `發售前快速鎖定門市周邊可排隊幫手，提高限量品搶購成功機率。` },
+          { title: `訂單管理與進度回報`, desc: `現場排隊實拍照片回報隊伍長度與商品庫存，透明化掌握購入希望。` },
+          { title: `服務評價與分級制度`, desc: `篩選高信譽、無棄單紀錄之資深幫手執行高單價潮流品代排。` },
+          { title: `彈性接單與服務時段`, desc: `配合品牌快閃店與聯名開賣時段，彈性調度專職或兼職排隊人力。` },
+          { title: `安全交易與爭議處理`, desc: `第三方託管大額款項，確認正品發票與商品照片後才撥款，防範詐騙。` },
+          { title: `即時通知與狀態更新`, desc: `若遇現場完售或限購突發狀況，即時通知協調替代品項或取消退款。` }
+        ]
+      },
+      C: {
+        heading: `客群 C（家庭採購與特色商品客群）六大核心功能模組效益`,
+        expectation: `核心期望：免跨縣市奔波、品質與包裝完整、物流追蹤、合理代購費`,
+        items: [
+          { title: `即時定位與快速媒合`, desc: `直接媒合當地名店周邊幫手，打破跨縣市地理距離限制。` },
+          { title: `訂單管理與進度回報`, desc: `採購前拍照核對口味與效期，確認完整包裝後再寄出或面交。` },
+          { title: `服務評價與分級制度`, desc: `透過歷史採購評價挑選細心幫手，確保易碎伴手禮與生鮮品質。` },
+          { title: `彈性接單與服務時段`, desc: `假日與節慶期間彈性調度在地幫手，滿足家庭年節採購需求。` },
+          { title: `安全交易與爭議處理`, desc: `跨區預付金流受平台託管保護，提供完整訂單憑證與售後退補機制。` },
+          { title: `即時通知與狀態更新`, desc: `清楚回報購買收據與物流配送單號，安心等待各地特色美食送達。` }
+        ]
+      }
+    };
+
+    const P7_DATA = [
+      `<strong>Product 產品策略：</strong>提供代排、代購及指定地點取送服務，結合即時定位、快速媒合、現場拍照進度回報、第三方金流託管與服務評價，全面節省排隊時間。`,
+      `<strong>Price 價格策略：</strong>免費刊登發案並提供前 3 次無廣告體驗以降低門檻；第 4 次起可選擇觀看廣告免費使用，或訂閱每月 NT$199 VIP 享全站無廣告與優先媒合權。`,
+      `<strong>Place 通路策略：</strong>以行動平台 App 為核心服務通路，初期聚焦大學校園、都會辦公商圈及熱門排隊店家周邊，逐步建立高密度區域人力網絡。`,
+      `<strong>Promotion 促銷策略：</strong>結合 Instagram、Threads 與美食／潮流 KOL 實測短影音宣傳，搭配線下商圈快閃、前 3 次免廣告試用與好友推薦獎勵提升註冊轉換。`,
+      `<strong>People 人員策略：</strong>團隊六人明確分工營運、開發、客服與法務；透過任務規範與雙向評價分級間接提升幫手服務品質，輔以即時客服爭議處理建立高度信任。`,
+      `<strong>Physical Evidence 有型展示：</strong>以極簡透明的平台介面、完整訂單履歷、五階段現場拍照回報紀錄及雙向星等互評，具象化呈現平台專業與可靠形象。`,
+      `<strong>Process 服務流程：</strong>建立「刊登需求 → 平台媒合 → 確認接單 → 執行任務 → 進度回報 → 完成交付 → 雙方評價」七步標準化 SOP 與退款申訴機制。`
+    ];
+
+    const AIDAS_DATA = [
+      {
+        budget: `階段預算：約 30 萬元／年`,
+        needAction: `投放精準痛點社群廣告（主打「午休時間太短？人氣名店排不到？」）及 Google 關鍵字廣告。`,
+        helpAction: `於 Dcard 與校園社團投放招募廣告（「課餘閒置時間變現！用 30 分鐘順路接單賺零用錢」）。`,
+        kpi: `一年內官方網站瀏覽達 10 萬人次、社群廣告總曝光達 5,000,000 次。`
+      },
+      {
+        budget: `階段預算：約 20 萬元／年`,
+        needAction: `邀請美食與潮流 KOL 拍攝實測短影音，真實呈現 LBS 即時派單與拍照打卡的安心感。`,
+        helpAction: `邀請大學生幫手拍攝短影音（「我如何利用兩堂課中間空檔幫排午餐賺取額外收入」）。`,
+        kpi: `KOL 與社群短影音觀看次數達 15 萬次，專屬推薦碼引導委託突破 1,000 單。`
+      },
+      {
+        budget: `階段預算：NT$6,000/天（年辦 2 次 × 3 天 = 3.6 萬元）`,
+        needAction: `提供新用戶前 3 次無廣告免費體驗，並於辦公商圈與校園設立實體快閃下載攤位。`,
+        helpAction: `舉辦「商圈／校園接單王爭霸賽」，依成功完單數與準時率排名，優勝者獲優先派單特權。`,
+        kpi: `試用體驗成交達 1,500 人、快閃參與達 4,000 人、蒐集至少 100 份真實心得回饋。`
+      },
+      {
+        budget: `階段預算：補貼約 10 萬元／年`,
+        needAction: `完成註冊即享前 3 次無廣告免費體驗，立即體驗「雙方彈性議價」與「即時快速媒合」。`,
+        helpAction: `「校園幫手相挺推薦獎金」：舊幫手推薦同學加入並完成首單，雙方各得 NT$100 獎勵金。`,
+        kpi: `第一年度累積獲取至少 10,000 名註冊使用者，完成 50,000 筆以上任務訂單。`
+      },
+      {
+        budget: `階段預算：回饋券約 2 萬元／年`,
+        needAction: `提供雙向評價與即時客服機制，主動蒐集對服務品質與等待時長的回饋以持續優化。`,
+        helpAction: `建立高評分幫手激勵制度，維持高準時率與完整拍照回報者可獲尖峰優先派單權。`,
+        kpi: `領取會員福利達 1,000 人、填答服務評分達 2,000 人且整體滿意度 ≥ 80%。`
+      }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = 8;
+    const charts = { survey: null, positioning: null, finance: null };
+    let surveyViewMode = 'all';
+
+    // App Simulator state
+    const appState = {
+      screen: 'home',
+      scenario: 'lunch',
+      store: `鼎泰豐信義店（午間代排）`,
+      reward: 120,
+      estPrice: 380,
+      isVip: false,
+      freeTrialsLeft: 3,
+      escrowPaid: false,
+      progressStep: 2,
+      issueReported: false,
+      rating: 5,
+      ratingSubmitted: false
+    };
+
+    const SCENARIO_PRESETS = {
+      lunch: {
+        stores: [`鼎泰豐信義店（午間代排）`, `阜杭豆漿（華山市場排隊）`, `大師兄銷魂麵鋪（信義店）`],
+        defaultReward: 120,
+        estPrice: 380,
+        itemDesc: `排骨蛋炒飯 ×1 ＋ 小籠包半籠`,
+        photoTitle: `鼎泰豐門口實拍｜11:48`,
+        photoSub: `目前候位約 12 組，預估 18 分鐘入座取餐`
+      },
+      limited: {
+        stores: [`西門町潮流聯名快閃店`, `華山限量動漫一番賞攤位`, `信義新光三越限量球鞋抽籤`],
+        defaultReward: 250,
+        estPrice: 1680,
+        itemDesc: `聯名限定帆布袋（米白）×1`,
+        photoTitle: `快閃店隊伍實拍｜10:15`,
+        photoSub: `排隊第 24 位，現場庫存充足確認有貨`
+      }
+    };
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* Slide Navigation */
+    function showSlide(index) {
+      if (index < 1 || index > totalSlides) return;
+      currentSlide = index;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const el = document.getElementById(`slide-${i}`);
+        if (el) {
+          el.classList.toggle('active', i === currentSlide);
+        }
+      }
+
+      const counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = `Slide ${currentSlide} / ${totalSlides}`;
+
+      const fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      const titleEl = document.getElementById('bottom-slide-title');
+      if (titleEl) titleEl.textContent = SLIDE_META[currentSlide - 1].title;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      if (btnPrev) btnPrev.disabled = currentSlide === 1;
+      if (btnNext) btnNext.disabled = currentSlide === totalSlides;
+
+      const dots = document.querySelectorAll('.slide-dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx + 1 === currentSlide);
+        dot.setAttribute('aria-selected', idx + 1 === currentSlide ? 'true' : 'false');
+      });
+
+      const tocItems = document.querySelectorAll('.toc-item');
+      tocItems.forEach((item, idx) => {
+        item.classList.toggle('active', idx + 1 === currentSlide);
+      });
+
+      const viewport = document.getElementById('slide-viewport');
+      if (viewport) viewport.scrollTop = 0;
+
+      // Render or resize charts lazily when their slide becomes visible
+      if (currentSlide === 2) {
+        requestAnimationFrame(() => renderSurveyChart());
+      } else if (currentSlide === 3) {
+        requestAnimationFrame(() => renderPositioningChart());
+      } else if (currentSlide === 8) {
+        requestAnimationFrame(() => renderFinanceChart());
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function toggleToc(open) {
+      const overlay = document.getElementById('toc-overlay');
+      if (!overlay) return;
+      overlay.classList.toggle('open', open);
+    }
+
+    function handleTocBackdropClick(e) {
+      if (e.target && e.target.id === 'toc-overlay') {
+        toggleToc(false);
+      }
+    }
+
+    function jumpToSlide(idx) {
+      toggleToc(false);
+      showSlide(idx);
+    }
+
+    function toggleFullscreen() {
+      const stage = document.querySelector('.deck-stage');
+      if (!stage) return;
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) {
+          stage.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    /* Slide 1 Team Selector */
+    function selectTeamRole(idx, btn) {
+      const pills = document.querySelectorAll('#team-pills .team-pill');
+      pills.forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const detail = document.getElementById('team-detail-text');
+      if (detail) detail.textContent = TEAM_ROLES[idx] || TEAM_ROLES[0];
+    }
+
+    /* Slide 2 Survey Chart */
+    function switchSurveyView(mode) {
+      surveyViewMode = mode;
+      const tabAll = document.getElementById('s2-tab-all');
+      const tabLunch = document.getElementById('s2-tab-lunch');
+      if (tabAll) tabAll.classList.toggle('active', mode === 'all');
+      if (tabLunch) tabLunch.classList.toggle('active', mode === 'lunch');
+      renderSurveyChart();
+    }
+
+    function renderSurveyChart() {
+      const canvas = document.getElementById('surveyChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (charts.survey) {
+        charts.survey.destroy();
+      }
+
+      const cBlue = getCssVar('--data-1');
+      const cOrange = getCssVar('--data-2');
+      const cGreen = getCssVar('--data-3');
+      const cGray = getCssVar('--data-context');
+      const cText = getCssVar('--on-surface');
+      const cMuted = getCssVar('--on-surface-variant');
+      const cGrid = getCssVar('--outline-variant');
+
+      const isAll = surveyViewMode === 'all';
+      const labels = isAll
+        ? [`受排隊過長困擾\n(放棄+願付費)`, `重視 5–10 分鐘\n快速媒合配對`, `無外送名店／快閃\n現場代排需求`, `贊同雙方彈性議價\n且平台免抽成`]
+        : [`排超過 15 分鐘\n直接放棄改吃別家`, `願意付費請人\n現場代排取餐`, `可接受自行現場\n繼續排隊等待`];
+      const values = isAll ? [83.3, 80.0, 76.7, 73.3] : [53.3, 30.0, 16.7];
+      const colors = isAll ? [cOrange, cBlue, cBlue, cGreen] : [cOrange, cBlue, cGray];
+
+      charts.survey = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: `受訪者比例 (%)`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 8,
+            barPercentage: 0.58
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.parsed.x}%（N=30 問卷樣本）`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: (v) => `${v}%`
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* Slide 3 Positioning Matrix */
+    function renderPositioningChart() {
+      const canvas = document.getElementById('positioningChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (charts.positioning) {
+        charts.positioning.destroy();
+      }
+
+      const cOrange = getCssVar('--data-2');
+      const cBlue = getCssVar('--data-1');
+      const cRed = getCssVar('--error');
+      const cMuted = getCssVar('--on-surface-variant');
+      const cGrid = getCssVar('--outline-variant');
+
+      charts.positioning = new Chart(canvas, {
+        type: 'bubble',
+        data: {
+          datasets: [
+            {
+              label: `幫幫配即時媒合平台（起步高成長）`,
+              data: [{ x: 90, y: 82, r: 16 }],
+              backgroundColor: cOrange
+            },
+            {
+              label: `主流外送平台 Uber Eats / Foodpanda（成熟最大）`,
+              data: [{ x: 52, y: 82, r: 34 }],
+              backgroundColor: cRed
+            },
+            {
+              label: `傳統社群代購 FB / Dcard / LINE（無制度保障）`,
+              data: [{ x: 18, y: 20, r: 24 }],
+              backgroundColor: cBlue
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, color: cMuted, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}｜即時派單力 ${ctx.raw.x} · 制度/會員分 ${ctx.raw.y}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 105,
+              title: { display: true, text: `即時派單與 LBS 媒合能力（低 → 高）`, color: cMuted, font: { size: 11, weight: '600' } },
+              grid: { color: cGrid },
+              ticks: { color: cMuted }
+            },
+            y: {
+              min: 0,
+              max: 105,
+              title: { display: true, text: `平台會員與收費制度（無會費 → 訂閱制）`, color: cMuted, font: { size: 11, weight: '600' } },
+              grid: { color: cGrid },
+              ticks: { color: cMuted }
+            }
+          }
+        }
+      });
+    }
+
+    /* Slide 4 STP Segment Selector */
+    function selectSegment(segKey, btn) {
+      const cards = document.querySelectorAll('#stp-cards .tile');
+      cards.forEach(c => c.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+
+      const data = STP_MODULES[segKey] || STP_MODULES.A;
+      const heading = document.getElementById('stp-detail-heading');
+      const exp = document.getElementById('stp-expectation-tag');
+      const grid = document.getElementById('stp-module-grid');
+      if (heading) heading.textContent = data.heading;
+      if (exp) exp.textContent = data.expectation;
+      if (grid) {
+        grid.innerHTML = data.items.map(item => `
+          <div class="module-item">
+            <div style="font-weight:700; font-size:0.8rem; color:var(--on-surface); margin-bottom:2px;">${item.title}</div>
+            <div style="font-size:0.72rem; color:var(--on-surface-variant); line-height:1.4;">${item.desc}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* Slide 5 App UI Simulator */
+    function setAppScenario(scen) {
+      appState.scenario = scen;
+      const preset = SCENARIO_PRESETS[scen] || SCENARIO_PRESETS.lunch;
+      appState.store = preset.stores[0];
+      appState.reward = preset.defaultReward;
+      appState.estPrice = preset.estPrice;
+      appState.escrowPaid = false;
+      appState.progressStep = 2;
+      appState.issueReported = false;
+      appState.ratingSubmitted = false;
+
+      const b1 = document.getElementById('scen-lunch');
+      const b2 = document.getElementById('scen-limited');
+      if (b1) b1.classList.toggle('active', scen === 'lunch');
+      if (b2) b2.classList.toggle('active', scen === 'limited');
+
+      renderPhoneScreen();
+    }
+
+    function setAppScreen(screen) {
+      appState.screen = screen;
+      const sopIds = ['home', 'create', 'escrow', 'progress', 'rating'];
+      sopIds.forEach(id => {
+        const el = document.getElementById(`sop-${id}`);
+        if (el) el.classList.toggle('active', id === screen);
+      });
+
+      const tabMap = { home: 'home', create: 'create', escrow: 'create', progress: 'progress', rating: 'progress', vip: 'vip' };
+      const activeTab = tabMap[screen] || 'home';
+      ['home', 'create', 'progress', 'vip'].forEach(t => {
+        const tabEl = document.getElementById(`tab-${t}`);
+        if (tabEl) tabEl.classList.toggle('active', t === activeTab);
+      });
+
+      const notes = {
+        home: `目前畫面：首頁儀表板（點擊「發布代排需求」或「升級 VIP」）`,
+        create: `目前畫面：兩步驟極簡發案（設定排隊地點與彈性勞務報酬）`,
+        escrow: `目前畫面：第三方金流託管確認（預付暫存、驗收才撥款）`,
+        progress: `目前畫面：五階段進度與現場拍照回報（點擊可模擬推進進度）`,
+        rating: `目前畫面：確認驗收撥款與雙向信用評價`,
+        vip: `目前畫面：VIP NT$199/月訂閱方案（全站免廣告＋尖峰優先媒合）`
+      };
+      const noteEl = document.getElementById('sim-status-note');
+      if (noteEl) noteEl.textContent = notes[screen] || notes.home;
+
+      renderPhoneScreen();
+    }
+
+    function selectAppStore(val) {
+      appState.store = val;
+    }
+
+    function selectAppReward(val) {
+      appState.reward = val;
+      renderPhoneScreen();
+    }
+
+    function confirmEscrowAndMatch() {
+      appState.escrowPaid = true;
+      if (appState.freeTrialsLeft > 0 && !appState.isVip) {
+        appState.freeTrialsLeft -= 1;
+      }
+      appState.progressStep = 2;
+      setAppScreen('progress');
+    }
+
+    function advanceProgressStep() {
+      if (appState.progressStep < 4) {
+        appState.progressStep += 1;
+        renderPhoneScreen();
+      } else {
+        setAppScreen('rating');
+      }
+    }
+
+    function toggleIssueReport() {
+      appState.issueReported = !appState.issueReported;
+      renderPhoneScreen();
+    }
+
+    function setAppRating(stars) {
+      appState.rating = stars;
+      renderPhoneScreen();
+    }
+
+    function submitAppRating() {
+      appState.ratingSubmitted = true;
+      renderPhoneScreen();
+    }
+
+    function subscribeVip() {
+      appState.isVip = true;
+      renderPhoneScreen();
+    }
+
+    function resetAppSim() {
+      appState.isVip = false;
+      appState.freeTrialsLeft = 3;
+      appState.escrowPaid = false;
+      appState.progressStep = 2;
+      appState.issueReported = false;
+      appState.rating = 5;
+      appState.ratingSubmitted = false;
+      setAppScenario(appState.scenario);
+      setAppScreen('home');
+    }
+
+    function renderPhoneScreen() {
+      const container = document.getElementById('phone-body');
+      const vipBadge = document.getElementById('phone-vip-badge');
+      if (vipBadge) {
+        vipBadge.textContent = appState.isVip ? `VIP 會員已啟用` : `免費體驗 ${appState.freeTrialsLeft} 次`;
+        vipBadge.classList.toggle('is-vip', appState.isVip);
+      }
+      if (!container) return;
+
+      const preset = SCENARIO_PRESETS[appState.scenario] || SCENARIO_PRESETS.lunch;
+      let html = ``;
+
+      if (appState.screen === 'home') {
+        html = `
+          <div class="phone-card" style="background:var(--primary-container);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.78rem; color:var(--on-primary-container);">LBS 即時幫手雷達</strong>
+              <span style="font-size:0.68rem; font-weight:700; color:var(--primary);">14 位在線</span>
+            </div>
+            <div style="margin-top:6px; background:var(--phone-radar-bg); border-radius:10px; padding:8px; display:flex; align-items:center; justify-content:space-between;">
+              <svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true">
+                <circle cx="32" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-opacity="0.25" stroke-width="1.5"/>
+                <circle cx="32" cy="22" r="10" fill="none" stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1.5"/>
+                <circle cx="32" cy="22" r="4" fill="var(--primary)"/>
+                <circle cx="18" cy="14" r="3" fill="var(--secondary)"/>
+                <circle cx="48" cy="28" r="3" fill="var(--positive)"/>
+              </svg>
+              <div style="font-size:0.68rem; color:var(--on-surface); line-height:1.35;">
+                周邊 500m 幫手充足<br><strong>預估媒合：4 分鐘內</strong>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="phone-cta" onclick="setAppScreen('create')">
+            <span>＋ 發布代排／代購需求</span>
+          </button>
+
+          <div class="phone-card">
+            <div style="font-size:0.72rem; font-weight:700; margin-bottom:5px;">目前熱門排隊熱點</div>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              ${preset.stores.map((s, idx) => `
+                <button type="button" class="phone-choice" style="text-align:left; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;" onclick="selectAppStore('${s}'); setAppScreen('create');">
+                  <span>${s}</span>
+                  <span style="color:var(--primary); font-weight:700;">NT$${idx === 0 ? preset.defaultReward : preset.defaultReward + 30}起 ›</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="phone-card" style="background:var(--secondary-container);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:0.7rem;">
+                <strong style="color:var(--secondary);">${appState.isVip ? '已享 VIP 尖峰優先媒合權' : '升級 VIP 享全站無廣告'}</strong>
+                <div style="color:var(--on-surface-variant);">NT$199 / 月 · 優先派單特權</div>
+              </div>
+              <button type="button" class="phone-vip-pill" onclick="setAppScreen('vip')">
+                ${appState.isVip ? '已訂閱' : '立即升級'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (appState.screen === 'create') {
+        const rewardOpts = appState.scenario === 'lunch' ? [80, 120, 180] : [180, 250, 350];
+        html = `
+          <div style="font-size:0.82rem; font-weight:800;">步驟 1–2｜選擇地點與彈性報酬</div>
+          <div class="phone-card">
+            <label class="phone-input-label" for="phone-store-select">代排指定門市 / 地點</label>
+            <select id="phone-store-select" class="phone-select" onchange="selectAppStore(this.value)">
+              ${preset.stores.map(s => `<option value="${s}" ${appState.store === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <div style="margin-top:8px; font-size:0.7rem; color:var(--on-surface-variant);">
+              委託內容：<strong>${preset.itemDesc}</strong>
+            </div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-input-label">設定給幫手的勞務報酬（平台 0 抽成）</div>
+            <div class="phone-choice-grid">
+              ${rewardOpts.map(r => `
+                <button type="button" class="phone-choice ${appState.reward === r ? 'active' : ''}" onclick="selectAppReward(${r})">
+                  NT$ ${r}
+                </button>
+              `).join('')}
+            </div>
+            <div style="margin-top:6px; font-size:0.68rem; color:var(--positive); font-weight:600;">
+              ✓ 雙方彈性議價 · 預估 5 分鐘內媒合成功
+            </div>
+          </div>
+
+          <button type="button" class="phone-cta" onclick="setAppScreen('escrow')">
+            <span>下一步：確認金流託管 ›</span>
+          </button>
+          <button type="button" class="phone-cta-ghost" onclick="setAppScreen('home')">返回首頁</button>
+        `;
+      } else if (appState.screen === 'escrow') {
+        const total = appState.estPrice + appState.reward;
+        html = `
+          <div style="font-size:0.82rem; font-weight:800;">第三方金流安全託管確認</div>
+          <div class="phone-card">
+            <div style="font-size:0.72rem; font-weight:700; margin-bottom:6px;">${appState.store}</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; margin-bottom:4px;">
+              <span style="color:var(--on-surface-variant);">商品預估代墊上限</span>
+              <strong>NT$ ${appState.estPrice}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; margin-bottom:4px;">
+              <span style="color:var(--on-surface-variant);">代排勞務報酬（全額歸幫手）</span>
+              <strong>NT$ ${appState.reward}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; padding-bottom:6px; border-bottom:1px solid var(--outline-variant);">
+              <span style="color:var(--on-surface-variant);">平台抽成費用</span>
+              <strong style="color:var(--positive);">NT$ 0（免抽成）</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-top:6px;">
+              <strong>預付託管總額</strong>
+              <strong style="color:var(--primary);">NT$ ${total}</strong>
+            </div>
+          </div>
+
+          <div class="phone-card" style="background:var(--positive-container); font-size:0.69rem; color:var(--positive); line-height:1.4;">
+            <strong>託管保障：</strong>款項暫存第三方信託帳戶，須經拍照驗收與完成交付後才撥款，杜絕私下轉帳詐騙。
+          </div>
+
+          <button type="button" class="phone-cta" onclick="confirmEscrowAndMatch()">
+            <span>確認預付並啟動 LBS 即時媒合</span>
+          </button>
+          <button type="button" class="phone-cta-ghost" onclick="setAppScreen('create')">修改地點或金額</button>
+        `;
+      } else if (appState.screen === 'progress') {
+        const steps = [
+          `1. 幫手已接單並前往指定店家`,
+          `2. 抵達現場開始排隊`,
+          `3. 現場拍照回報排隊進度`,
+          `4. 購入商品並配送至約定地點`,
+          `5. 確認交付完成撥款`
+        ];
+        html = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.8rem;">已媒合：林同學 ★ 4.9</strong>
+            <span class="chip chip-green" style="font-size:0.64rem; padding:2px 6px;">3 分鐘配對成功</span>
+          </div>
+
+          <div class="phone-card" style="padding:8px;">
+            <div style="font-size:0.68rem; font-weight:700; margin-bottom:4px;">現場拍照回報實況</div>
+            <div style="background:var(--phone-photo-wall); border-radius:10px; padding:8px; display:flex; align-items:center; gap:8px;">
+              <svg width="56" height="42" viewBox="0 0 56 42" aria-hidden="true">
+                <rect width="56" height="42" rx="6" fill="var(--phone-photo-sky)"/>
+                <rect x="0" y="28" width="56" height="14" fill="var(--surface-container)"/>
+                <path d="M6 16 L50 16 L46 24 L10 24 Z" fill="var(--phone-photo-awning)"/>
+                <circle cx="18" cy="27" r="3" fill="var(--on-surface)"/>
+                <circle cx="28" cy="27" r="3" fill="var(--on-surface)"/>
+                <circle cx="38" cy="27" r="3" fill="var(--primary)"/>
+              </svg>
+              <div style="font-size:0.66rem; line-height:1.35;">
+                <strong>${preset.photoTitle}</strong><br>
+                <span style="color:var(--on-surface-variant);">${preset.photoSub}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-track">
+            ${steps.map((label, idx) => {
+              const cls = idx < appState.progressStep ? 'done' : (idx === appState.progressStep ? 'current' : '');
+              const mark = idx < appState.progressStep ? '✓' : (idx === appState.progressStep ? '進行中' : '待執行');
+              return `<div class="stage-item ${cls}"><span>${label}</span><span>${mark}</span></div>`;
+            }).join('')}
+          </div>
+
+          ${appState.issueReported ? `
+            <div style="background:var(--warning-container); color:var(--warning); font-size:0.66rem; padding:6px 8px; border-radius:8px; font-weight:600;">
+              已通知幫手協調替代方案（若品項售罄可即時線上改單或全額退回託管款）。
+            </div>
+          ` : ''}
+
+          <button type="button" class="phone-cta" onclick="advanceProgressStep()">
+            <span>${appState.progressStep < 4 ? '推進下一階段（模擬現場回報）' : '確認收貨並撥款評價 ›'}</span>
+          </button>
+          <button type="button" class="phone-cta-ghost" onclick="toggleIssueReport()">
+            ${appState.issueReported ? '取消突發協調提示' : '模擬突發狀況：售罄協調替代'}
+          </button>
+        `;
+      } else if (appState.screen === 'rating') {
+        html = `
+          <div class="phone-card" style="background:var(--positive-container); text-align:center;">
+            <div style="font-size:0.74rem; font-weight:700; color:var(--positive);">✓ 第三方金流已驗收撥款</div>
+            <div style="font-family:var(--font-num); font-size:1.35rem; font-weight:800; color:var(--on-surface); margin:2px 0;">
+              NT$ ${appState.estPrice + appState.reward}
+            </div>
+            <div style="font-size:0.66rem; color:var(--on-surface-variant);">勞務報酬 NT$ ${appState.reward} 已撥入幫手帳戶</div>
+          </div>
+
+          <div class="phone-card" style="text-align:center;">
+            <div style="font-size:0.74rem; font-weight:700; margin-bottom:6px;">為本次幫手服務進行雙向評價</div>
+            <div class="star-row">
+              ${[1, 2, 3, 4, 5].map(s => `
+                <button type="button" class="star-btn ${s <= appState.rating ? 'lit' : ''}" onclick="setAppRating(${s})" aria-label="評分 ${s} 顆星">★</button>
+              `).join('')}
+            </div>
+            <div style="display:flex; justify-content:center; gap:4px; flex-wrap:wrap; margin-top:8px;">
+              <span class="chip" style="font-size:0.64rem;">準時快速</span>
+              <span class="chip" style="font-size:0.64rem;">拍照回報清晰</span>
+              <span class="chip" style="font-size:0.64rem;">包裝完整</span>
+            </div>
+          </div>
+
+          ${appState.ratingSubmitted ? `
+            <div style="background:var(--primary-container); color:var(--on-primary-container); padding:8px; border-radius:10px; font-size:0.7rem; text-align:center; font-weight:700;">
+              感謝您的 ${appState.rating} 星評價！高評分幫手已累積優先派單積分。
+            </div>
+            <button type="button" class="phone-cta" onclick="setAppScreen('home')">返回首頁儀表板</button>
+          ` : `
+            <button type="button" class="phone-cta" onclick="submitAppRating()">送出雙向評價</button>
+          `}
+        `;
+      } else if (appState.screen === 'vip') {
+        html = `
+          <div class="phone-card" style="background:var(--tertiary); color:var(--background); text-align:center;">
+            <div style="font-size:0.68rem; font-weight:700; color:var(--secondary-container);">幫幫配 VIP 尊榮訂閱</div>
+            <div style="font-family:var(--font-num); font-size:1.5rem; font-weight:800; margin:4px 0;">NT$ 199 / 月</div>
+            <div style="font-size:0.66rem; opacity:0.85;">對標主流外送訂閱定價，省時再升級</div>
+          </div>
+
+          <div class="phone-card">
+            <div style="font-size:0.72rem; font-weight:700; margin-bottom:6px;">會員三大核心特權</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.69rem; color:var(--on-surface-variant);">
+              <div><strong style="color:var(--on-surface);">1. 全站零廣告極速體驗：</strong>免除第 4 次後之待機橫幅廣告。</div>
+              <div><strong style="color:var(--on-surface);">2. 尖峰時段優先媒合權：</strong>午餐／快閃開賣優先推播高評分幫手。</div>
+              <div><strong style="color:var(--on-surface);">3. 專屬客服優先處理：</strong>委託爭議與退款案件優先排程審核。</div>
+            </div>
+          </div>
+
+          ${appState.isVip ? `
+            <div style="background:var(--positive-container); color:var(--positive); padding:8px; border-radius:10px; font-size:0.72rem; text-align:center; font-weight:700;">
+              ✓ 您已成為 VIP 訂閱會員！已解鎖無廣告與優先派單。
+            </div>
+            <button type="button" class="phone-cta" onclick="setAppScreen('home')">回到首頁體驗 VIP 狀態</button>
+          ` : `
+            <button type="button" class="phone-cta phone-cta-orange" onclick="subscribeVip()">立即訂閱 VIP（NT$199/月）</button>
+            <button type="button" class="phone-cta-ghost" onclick="setAppScreen('home')">繼續使用免費體驗（剩 ${appState.freeTrialsLeft} 次）</button>
+          `}
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* Slide 6 7Ps & AIDAS */
+    function select7P(idx, btn) {
+      const btns = document.querySelectorAll('#p7-grid .p7-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const detail = document.getElementById('p7-detail');
+      if (detail) detail.innerHTML = P7_DATA[idx] || P7_DATA[0];
+    }
+
+    function selectAidas(idx, btn) {
+      const tabs = document.querySelectorAll('#aidas-rail .aidas-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const d = AIDAS_DATA[idx] || AIDAS_DATA[0];
+      const badge = document.getElementById('aidas-budget-badge');
+      if (badge) badge.textContent = d.budget;
+
+      const box = document.getElementById('aidas-detail');
+      if (box) {
+        box.innerHTML = `
+          <div style="background:var(--background); border-radius:var(--rounded-md); padding:var(--space-sm) var(--space-md);">
+            <div style="font-size:var(--label-size); font-weight:700; color:var(--primary); margin-bottom:2px;">需求者端溝通行動</div>
+            <div style="font-size:0.84rem;">${d.needAction}</div>
+          </div>
+          <div style="background:var(--background); border-radius:var(--rounded-md); padding:var(--space-sm) var(--space-md);">
+            <div style="font-size:var(--label-size); font-weight:700; color:var(--secondary); margin-bottom:2px;">幫助者端招募激勵</div>
+            <div style="font-size:0.84rem;">${d.helpAction}</div>
+          </div>
+          <div style="background:var(--positive-container); border-radius:var(--rounded-md); padding:var(--space-sm) var(--space-md);">
+            <div style="font-size:var(--label-size); font-weight:700; color:var(--positive); margin-bottom:2px;">階段量化成果目標（KPI）</div>
+            <div style="font-size:0.84rem; font-weight:600; color:var(--on-surface);">${d.kpi}</div>
+          </div>
+        `;
+      }
+    }
+
+    /* Slide 7 Revenue Simulator */
+    function updateRevenueCalc() {
+      const sUsers = document.getElementById('slider-users');
+      const sConv = document.getElementById('slider-conv');
+      const sOpens = document.getElementById('slider-opens');
+      if (!sUsers || !sConv || !sOpens) return;
+
+      const totalUsers = Number(sUsers.value);
+      const convPct = Number(sConv.value);
+      const opensPerMonth = Number(sOpens.value);
+
+      const vipUsers = Math.round(totalUsers * (convPct / 100));
+      const freeUsers = totalUsers - vipUsers;
+
+      const vipRev = vipUsers * 199 * 12;
+      const adImpressions = freeUsers * opensPerMonth * 2 * 12;
+      const adRev = (adImpressions / 1000) * 47.3;
+      const totalRev = vipRev + adRev;
+
+      const vUsers = document.getElementById('val-users');
+      const vConv = document.getElementById('val-conv');
+      const vOpens = document.getElementById('val-opens');
+      if (vUsers) vUsers.textContent = `${totalUsers.toLocaleString()} 人`;
+      if (vConv) vConv.textContent = `${convPct}%（${vipUsers.toLocaleString()} 人）`;
+      if (vOpens) vOpens.textContent = `${opensPerMonth} 次/月`;
+
+      const oVip = document.getElementById('out-vip-rev');
+      const oAd = document.getElementById('out-ad-rev');
+      const oTot = document.getElementById('out-total-rev');
+      if (oVip) oVip.textContent = `NT$ ${(vipRev / 10000).toFixed(1)} 萬`;
+      if (oAd) oAd.textContent = `NT$ ${(adRev / 10000).toFixed(1)} 萬`;
+      if (oTot) oTot.textContent = `NT$ ${(totalRev / 10000).toFixed(1)} 萬`;
+    }
+
+    function resetRevenueCalc() {
+      const sUsers = document.getElementById('slider-users');
+      const sConv = document.getElementById('slider-conv');
+      const sOpens = document.getElementById('slider-opens');
+      if (sUsers) sUsers.value = 10000;
+      if (sConv) sConv.value = 10;
+      if (sOpens) sOpens.value = 10;
+      updateRevenueCalc();
+    }
+
+    /* Slide 8 Finance Chart */
+    function renderFinanceChart() {
+      const canvas = document.getElementById('financeChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (charts.finance) {
+        charts.finance.destroy();
+      }
+
+      const cBlue = getCssVar('--data-1');
+      const cGray = getCssVar('--data-context');
+      const cGreen = getCssVar('--data-3');
+      const cMuted = getCssVar('--on-surface-variant');
+      const cGrid = getCssVar('--outline-variant');
+
+      charts.finance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [`第一年（試營運）`, `第二年（推估轉盈）`, `第三年（推估規模化）`],
+          datasets: [
+            {
+              label: `年度總成本（萬元）`,
+              data: [283.6, 403.6, 403.6],
+              backgroundColor: cGray,
+              borderRadius: 6,
+              order: 2
+            },
+            {
+              label: `年度總營收（萬元）`,
+              data: [249.0, 455.0, 680.0],
+              backgroundColor: cBlue,
+              borderRadius: 6,
+              order: 2
+            },
+            {
+              label: `年度淨利／損益線（萬元）`,
+              type: 'line',
+              data: [-34.6, 51.4, 276.4],
+              borderColor: cGreen,
+              backgroundColor: cGreen,
+              borderWidth: 3,
+              pointRadius: 5,
+              tension: 0.25,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, color: cMuted, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}：NT$ ${ctx.parsed.y} 萬元`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cMuted, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: (v) => `${v}萬`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* Initialization */
+    function initDeck() {
+      // Build Bottom Dots
+      const dotsEl = document.getElementById('slide-dots');
+      if (dotsEl) {
+        dotsEl.innerHTML = SLIDE_META.map((s) => `
+          <button type="button" class="slide-dot ${s.id === 1 ? 'active' : ''}" onclick="showSlide(${s.id})" aria-label="前往第 ${s.id} 頁：${s.title}" title="Slide ${s.id}：${s.title}"></button>
+        `).join('');
+      }
+
+      // Build TOC Grid
+      const tocEl = document.getElementById('toc-grid');
+      if (tocEl) {
+        tocEl.innerHTML = SLIDE_META.map((s) => `
+          <button type="button" class="toc-item ${s.id === 1 ? 'active' : ''}" onclick="jumpToSlide(${s.id})">
+            <span class="toc-idx">0${s.id}</span>
+            <span>
+              <strong style="display:block; font-size:0.86rem; color:var(--on-surface);">${s.title}</strong>
+              <span style="font-size:0.72rem; color:var(--on-surface-variant);">${s.tag}</span>
+            </span>
+          </button>
+        `).join('');
+      }
+
+      // Initialize interactive sub-views
+      selectSegment('A', document.querySelector('#stp-cards .tile'));
+      selectAidas(0, document.querySelector('#aidas-rail .aidas-tab'));
+      renderPhoneScreen();
+      updateRevenueCalc();
+      showSlide(1);
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        toggleToc(false);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', initDeck);
+  </script>
+</body>
+</html>
